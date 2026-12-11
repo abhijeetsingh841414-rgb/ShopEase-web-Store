@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopEase | Order Success</title>
+    <link rel="stylesheet" href="CSS/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      .order-container {
+        max-width: 600px;
+        margin: 50px auto;
+        background: #1a1a1a;
+        padding: 40px 30px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+        border-radius: 10px;
+      }
+
+      .order-icon {
+        font-size: 60px;
+        margin-bottom: 20px;
+        color: #28a745;
+      }
+
+      .order-container h1 {
+        font-size: 25px;
+        margin-bottom: 10px;
+      }
+
+      .order-container p {
+        font-size: 15px;
+        color: #666;
+        margin-bottom: 25px;
+      }
+
+      .orderDetails{
+        background: #222;
+        padding: 20px;
+        text-align: left;
+        margin-bottom: 25px;
+        border-radius: 6px;
+        border: 1px solid #eee;
+      }
+
+      .orderDetails h3{
+        font-size: 16px;
+        color: #eee;
+        margin-bottom: 12px;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 6px
+      }
+
+      .detail-row{
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        font-size: 15px;
+        color: #555;
+      }
+      
+      .detail-row span:last-child{
+        font-weight: 600;
+        color: #ddd;
+      }
+
+      .shopping-btn {
+        display: inline-block;
+        text-decoration: none;
+        background-color: #ff523b;
+        padding: 10px 25px;
+        font-weight: bold;
+        border: 1px solid #ff523b;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+      }
+
+      .shopping-btn:hover {
+        background-color: #1a1a1a;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="logo">
+          <a href="index.html">Shop<span>Ease</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <div class="order-container">
+      <i class="fa-solid fa-circle-check order-icon"></i>
+      <h1>Thank You For Your Order!</h1>
+      <p>Your order has been placed successfully and is being processed.</p>
+
+      <div class="orderDetails" id="orderDetails"></div>
+
+      <a href="index.html" class="shopping-btn">Continue Shopping</a>
+    </div>
+
+
+    <script>
+      const orders = JSON.parse(localStorage.getItem('shopease_orders')) || [];
+      const latestOrder = orders[orders.length - 1];
+
+      const orderDetails = document.getElementById('orderDetails');
+
+      if(latestOrder) {
+        orderDetails.innerHTML = `
+            <h3>Order Summary</h3>
+            <div class="detail-row">
+                <span>Order ID:</span>
+                <span>${latestOrder.orderId}</span>
+            </div>
+            <div class="detail-row">
+                <span>Customer Name:</span>
+                <span>${latestOrder.name}</span>
+            </div>
+            <div class="detail-row">
+                <span>Phone Number:</span>
+                <span>${latestOrder.phone}</span>
+            </div>
+            <div class="detail-row">
+                <span>Delivery Address:</span>
+                <span>${latestOrder.address}</span>
+            </div>
+            <div class="detail-row">
+                <span>Payment Method:</span>
+                <span>${latestOrder.payment}</span>
+            </div>
+            <div class="detail-row" style="margin-top: 12px; border-top: 1px dashed #ddd; padding-top: 8px;">
+                <span>Total Amount:</span>
+                <span style="color: #ff523b; font-size: 16px;">₹${latestOrder.total}</span>
+                </div>
+        `;
+      }
+      else{
+        orderDetails.innerHTML = `<p style="text-align: center; color: #777;">No recent order found.</p>`;
+      }
+    </script>
+  </body>
+</html>

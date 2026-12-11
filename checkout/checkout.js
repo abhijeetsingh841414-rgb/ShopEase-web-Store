@@ -29,7 +29,7 @@ document.getElementById("form").addEventListener('submit', (e) => {
     const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
     const orderDetails = {
-        allOrderId : 'SE-' + Math.floor(100000 + Math.random() * 900000),
+        orderId : 'SE-' + Math.floor(100000 + Math.random() * 900000),
         name : fullName,
         phone : phoneNumber,
         address : address,
@@ -40,14 +40,14 @@ document.getElementById("form").addEventListener('submit', (e) => {
     };
 
 
-    const AllOrders = JSON.parse(localStorage.getItem('shopeaseCart')) || [];
-    AllOrders.push(orderDetails);
-    localStorage.setItem('shopeaseCart', JSON.stringify(AllOrders));
+    const allOrders = JSON.parse(localStorage.getItem('shopease_orders')) || [];
+    allOrders.push(orderDetails);
+    localStorage.setItem('shopease_orders', JSON.stringify(allOrders));
 
 
     localStorage.removeItem('shopeaseCart');
 
-    alert(`Your Order Placed Successfully!  \nOrder Id : ${orderDetails.allOrderId}\nTotal Amount : ₹${totalAmount}`);
-    window.location.href = 'index.html'
+    alert(`Your Order Placed Successfully!  \nOrder Id : ${orderDetails.orderId}`);
+    window.location.href = 'order-success.html';
 
 });
